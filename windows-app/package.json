@@ -1,0 +1,44 @@
+{
+  "name": "winiso-hub-windows",
+  "version": "1.0.0",
+  "description": "WinISO Hub Windows Desktop Application",
+  "main": "main.js",
+  "author": "WinISO Hub",
+  "license": "MIT",
+  "scripts": {
+    "prepare-assets": "node prepare-assets.js",
+    "start": "npm run prepare-assets && electron .",
+    "dist:win": "npm run prepare-assets && electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.aistudio.winisohub.qvzt",
+    "productName": "WinISO Hub",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "WinISO-Hub-${version}-Portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "WinISO-Hub-Setup-${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
